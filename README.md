@@ -9,7 +9,7 @@ Exemplos prontos para as APIs da [Schema](https://schema.com.br): CNPJ (Receita 
 | [`python/`](python) | Python 3.10+ com o SDK `schemabr` |
 | [`go/`](go) | Go 1.23+ com o SDK `schema-sdk-go` |
 | [`nextjs/`](nextjs) | uma rota do Next.js que consulta o CNPJ no servidor, sem expor a chave |
-| [`mcp/`](mcp) | a Schema num assistente de IA (Claude Code, Cursor, Claude Desktop) |
+| [`mcp/`](mcp) | a Schema num assistente de IA (Claude, Claude Code, Cursor) |
 
 Todos leem as chaves de variáveis de ambiente:
 

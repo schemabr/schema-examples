@@ -9,7 +9,13 @@ claude mcp add --transport http schema https://schema.com.br/mcp \
   --header "Authorization: Bearer $CNPJ_API_KEY"
 ```
 
-## Cursor, Claude Desktop e outros
+## Claude (web e desktop)
+
+Adicione um conector personalizado com o endereço acima, escolha **API key** e cole a chave, enviada como **Authorization: Bearer**. Para CNPJ e CEP, adicione dois conectores, um com cada chave.
+
+## Cursor
+
+No `mcp.json`:
 
 ```json
 {
