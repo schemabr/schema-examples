@@ -8,26 +8,26 @@ import (
 	"log"
 	"os"
 
-	schemabr "github.com/schemabr/schema-sdk-go"
+	"github.com/schemabr/schema-sdk-go/cep"
+	"github.com/schemabr/schema-sdk-go/cnpj"
 )
 
 func main() {
-	cnpj, cep := "33000167000101", "01001000"
+	umCNPJ, umCEP := "33000167000101", "01001000"
 	if len(os.Args) > 1 {
-		cnpj = os.Args[1]
+		umCNPJ = os.Args[1]
 	}
 	if len(os.Args) > 2 {
-		cep = os.Args[2]
+		umCEP = os.Args[2]
 	}
 
 	ctx := context.Background()
-	schema := schemabr.New(schemabr.Options{
-		Key: os.Getenv("SCHEMA_API_KEY"),
-	})
+	empresas := cnpj.Client{Key: os.Getenv("SCHEMA_API_KEY")}
+	enderecos := cep.Client{Key: os.Getenv("SCHEMA_API_KEY")}
 
-	empresa, err := schema.CNPJ(ctx, cnpj)
+	empresa, err := empresas.Get(ctx, umCNPJ)
 	switch {
-	case errors.Is(err, schemabr.ErrNotFound):
+	case errors.Is(err, cnpj.ErrNotFound):
 		fmt.Println("CNPJ não encontrado")
 	case err != nil:
 		log.Fatal(err)
@@ -35,9 +35,9 @@ func main() {
 		fmt.Printf("%s (%s)\n", empresa.RazaoSocial, empresa.Situacao.Descricao)
 	}
 
-	endereco, err := schema.CEP(ctx, cep)
+	endereco, err := enderecos.Get(ctx, umCEP)
 	switch {
-	case errors.Is(err, schemabr.ErrNotFound):
+	case errors.Is(err, cep.ErrNotFound):
 		fmt.Println("CEP não encontrado")
 	case err != nil:
 		log.Fatal(err)

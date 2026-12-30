@@ -11,12 +11,12 @@ Exemplos prontos para as APIs da [Schema](https://schema.com.br): CNPJ (Receita 
 | [`nextjs/`](nextjs) | uma rota do Next.js que consulta o CNPJ no servidor, sem expor a chave |
 | [`mcp/`](mcp) | a Schema num assistente de IA (Claude, Claude Code, Cursor) |
 
-Todos leem as chaves de variáveis de ambiente:
+Todos leem a chave de uma variável de ambiente:
 
 ```bash
 export SCHEMA_API_KEY=sk_…   # crie grátis em https://schema.com.br/entrar
 ```
 
-As chaves são secretas: chame as APIs do servidor, nunca do navegador.
+A chave é secreta: chame as APIs do servidor, nunca do navegador.
 
 Documentação: https://schema.com.br/docs/inicio · SDKs: [JavaScript](https://github.com/schemabr/schema-sdk-js), [Python](https://github.com/schemabr/schema-sdk-python) e [Go](https://github.com/schemabr/schema-sdk-go).

@@ -3,17 +3,17 @@
 import os
 import sys
 
-from schemabr import Schema
+from schemabr import CEP, CNPJ
 
-cnpj = sys.argv[1] if len(sys.argv) > 1 else "33000167000101"
-cep = sys.argv[2] if len(sys.argv) > 2 else "01001000"
+um_cnpj = sys.argv[1] if len(sys.argv) > 1 else "33000167000101"
+um_cep = sys.argv[2] if len(sys.argv) > 2 else "01001000"
 
-schema = Schema(key=os.environ["SCHEMA_API_KEY"])
+key = os.environ["SCHEMA_API_KEY"]
 
-empresa = schema.cnpj(cnpj)
+empresa = CNPJ(key=key).get(um_cnpj)
 print(f"{empresa['razao_social']} ({empresa['situacao']['descricao']})" if empresa else "CNPJ não encontrado")
 
-endereco = schema.cep(cep)
+endereco = CEP(key=key).get(um_cep)
 if endereco:
     m = endereco["municipio"]
     print(f"{endereco['logradouro']}, {m['nome']}/{endereco['uf']} (IBGE {m['codigo_ibge']})")
