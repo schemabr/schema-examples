@@ -6,12 +6,12 @@ A Schema tem um servidor MCP em `https://schema.com.br/mcp`, com as ferramentas 
 
 ```bash
 claude mcp add --transport http schema https://schema.com.br/mcp \
-  --header "Authorization: Bearer $CNPJ_API_KEY"
+  --header "Authorization: Bearer $SCHEMA_API_KEY"
 ```
 
 ## Claude (web e desktop)
 
-Adicione um conector personalizado com o endereço acima, escolha **API key** e cole a chave, enviada como **Authorization: Bearer**. Para CNPJ e CEP, adicione dois conectores, um com cada chave.
+Adicione um conector personalizado com o endereço acima, escolha **API key** e cole a chave, enviada como **Authorization: Bearer**.
 
 ## Cursor
 
@@ -23,8 +23,7 @@ No `mcp.json`:
     "schema": {
       "url": "https://schema.com.br/mcp",
       "headers": {
-        "Authorization": "Bearer sk_cnpj_…",
-        "X-Schema-Cep-Key": "sk_ceps_…"
+        "Authorization": "Bearer sk_…"
       }
     }
   }

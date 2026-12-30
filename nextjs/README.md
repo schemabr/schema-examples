@@ -1,6 +1,6 @@
 # Next.js
 
-`app/api/cnpj/[cnpj]/route.ts` é uma rota do seu app que consulta o CNPJ no servidor: o navegador chama `/api/cnpj/33000167000101` e nunca vê a chave. Ponha `CNPJ_API_KEY` no `.env.local` (e nas variáveis do deploy).
+`app/api/cnpj/[cnpj]/route.ts` é uma rota do seu app que consulta o CNPJ no servidor: o navegador chama `/api/cnpj/33000167000101` e nunca vê a chave. Ponha `SCHEMA_API_KEY` no `.env.local` (e nas variáveis do deploy).
 
 Num formulário, preencha o endereço quando o CNPJ estiver completo:
 

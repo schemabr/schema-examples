@@ -14,8 +14,7 @@ Exemplos prontos para as APIs da [Schema](https://schema.com.br): CNPJ (Receita 
 Todos leem as chaves de variáveis de ambiente:
 
 ```bash
-export CNPJ_API_KEY=sk_cnpj_…   # crie grátis em https://schema.com.br/entrar
-export CEPS_API_KEY=sk_ceps_…
+export SCHEMA_API_KEY=sk_…   # crie grátis em https://schema.com.br/entrar
 ```
 
 As chaves são secretas: chame as APIs do servidor, nunca do navegador.

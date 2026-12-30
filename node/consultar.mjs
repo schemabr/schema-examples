@@ -4,8 +4,7 @@ import { Schema } from "schemabr";
 const [cnpj = "33000167000101", cep = "01001000"] = process.argv.slice(2);
 
 const schema = new Schema({
-  cnpjKey: process.env.CNPJ_API_KEY,
-  cepKey: process.env.CEPS_API_KEY,
+  key: process.env.SCHEMA_API_KEY,
 });
 
 const empresa = await schema.cnpj(cnpj);

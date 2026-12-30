@@ -22,8 +22,7 @@ func main() {
 
 	ctx := context.Background()
 	schema := schemabr.New(schemabr.Options{
-		CNPJKey: os.Getenv("CNPJ_API_KEY"),
-		CEPKey:  os.Getenv("CEPS_API_KEY"),
+		Key: os.Getenv("SCHEMA_API_KEY"),
 	})
 
 	empresa, err := schema.CNPJ(ctx, cnpj)

@@ -1,1 +1,1 @@
-schemabr>=0.2
+schemabr>=0.4

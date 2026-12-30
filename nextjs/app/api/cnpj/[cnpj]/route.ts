@@ -2,7 +2,7 @@
 export async function GET(_: Request, { params }: { params: Promise<{ cnpj: string }> }) {
   const { cnpj } = await params;
   const res = await fetch(`https://cnpj.schema.com.br/v1/cnpj/${encodeURIComponent(cnpj)}`, {
-    headers: { Authorization: `Bearer ${process.env.CNPJ_API_KEY}` },
+    headers: { Authorization: `Bearer ${process.env.SCHEMA_API_KEY}` },
     // Os dados mudam uma vez por mês: um dia de cache no servidor.
     next: { revalidate: 86400 },
   });
