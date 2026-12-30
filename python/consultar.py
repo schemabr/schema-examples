@@ -22,10 +22,10 @@ def get(url, key):
 cnpj = re.sub(r"[./-]", "", sys.argv[1] if len(sys.argv) > 1 else "33000167000101")
 cep = re.sub(r"\D", "", sys.argv[2] if len(sys.argv) > 2 else "01001000")
 
-empresa = get(f"https://cnpj.apizen.com.br/v1/cnpj/{cnpj}", os.environ["CNPJ_API_KEY"])
+empresa = get(f"https://cnpj.schema.com.br/v1/cnpj/{cnpj}", os.environ["CNPJ_API_KEY"])
 print(f"{empresa['razao_social']} ({empresa['situacao']['descricao']})" if empresa else "CNPJ não encontrado")
 
-endereco = get(f"https://ceps.apizen.com.br/v1/cep/{cep}", os.environ["CEPS_API_KEY"])
+endereco = get(f"https://ceps.schema.com.br/v1/cep/{cep}", os.environ["CEPS_API_KEY"])
 if endereco:
     m = endereco["municipio"]
     print(f"{endereco['logradouro']}, {m['nome']}/{endereco['uf']} (IBGE {m['codigo_ibge']})")

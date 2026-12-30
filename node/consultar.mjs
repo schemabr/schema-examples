@@ -9,13 +9,13 @@ async function get(url, key) {
 }
 
 const empresa = await get(
-  `https://cnpj.apizen.com.br/v1/cnpj/${cnpj.replace(/[./-]/g, "")}`,
+  `https://cnpj.schema.com.br/v1/cnpj/${cnpj.replace(/[./-]/g, "")}`,
   process.env.CNPJ_API_KEY,
 );
 console.log(empresa ? `${empresa.razao_social} (${empresa.situacao.descricao})` : "CNPJ não encontrado");
 
 const endereco = await get(
-  `https://ceps.apizen.com.br/v1/cep/${cep.replace(/\D/g, "")}`,
+  `https://ceps.schema.com.br/v1/cep/${cep.replace(/\D/g, "")}`,
   process.env.CEPS_API_KEY,
 );
 console.log(

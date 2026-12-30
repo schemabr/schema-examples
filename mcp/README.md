@@ -1,11 +1,11 @@
 # MCP
 
-A Apizen tem um servidor MCP em `https://apizen.com.br/mcp`, com as ferramentas `consultar_cnpj`, `nome_cnpj` e `consultar_cep`. As consultas usam a sua chave e contam na sua cota.
+A Schema tem um servidor MCP em `https://schema.com.br/mcp`, com as ferramentas `consultar_cnpj`, `nome_cnpj` e `consultar_cep`. As consultas usam a sua chave e contam na sua cota.
 
 ## Claude Code
 
 ```bash
-claude mcp add --transport http apizen https://apizen.com.br/mcp \
+claude mcp add --transport http schema https://schema.com.br/mcp \
   --header "Authorization: Bearer $CNPJ_API_KEY"
 ```
 
@@ -14,15 +14,15 @@ claude mcp add --transport http apizen https://apizen.com.br/mcp \
 ```json
 {
   "mcpServers": {
-    "apizen": {
-      "url": "https://apizen.com.br/mcp",
+    "schema": {
+      "url": "https://schema.com.br/mcp",
       "headers": {
         "Authorization": "Bearer sk_cnpj_…",
-        "X-Apizen-Cep-Key": "sk_ceps_…"
+        "X-Schema-Cep-Key": "sk_ceps_…"
       }
     }
   }
 }
 ```
 
-Mais em https://apizen.com.br/docs/mcp.
+Mais em https://schema.com.br/docs/mcp.

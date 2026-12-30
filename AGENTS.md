@@ -1,4 +1,4 @@
-# apizen-examples
+# schema-examples
 
 ## Commits and comments
 
